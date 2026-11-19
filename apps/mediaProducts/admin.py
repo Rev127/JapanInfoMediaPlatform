@@ -7,7 +7,7 @@ from  .models import Work, Characters, CharacterPublication, Author, Manga, Anim
 @admin.register(Work)
 class WorkAdmin(admin.ModelAdmin):
     list_display = ['title', 'author', 'get_genre']
-    search_fields = ['title', 'author']
+    search_fields = ['title', 'author__name']
     list_display_links = ['title']
     autocomplete_fields = ['author']
     list_filter = ['genre']

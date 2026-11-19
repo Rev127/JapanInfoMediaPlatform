@@ -31,7 +31,9 @@ def work_view(request, link):
     is_tracked = False
     if request.user.is_authenticated:
         is_tracked = request.user.work_is_tracked(work)
+    if is_tracked:
         user_rating = UserViewer.get_work_rating(request.user, work).get_rating()
+
     return render(request, 'mediaProducts/work.html', {
         'work': work,
         'publications': publications,
@@ -84,17 +86,13 @@ def publication_unit_view(request, publication_unit_type, link):
 @require_POST
 def rate_work(request, link):
     work = MediaProductsViewer.get_work_info(link)
-
     try:
         rating = int(request.POST.get("rating", ""))
     except (ValueError, TypeError):
         return HttpResponseBadRequest("Некоректна оцінка")
-
     if not 1 <= rating <= 10:
         return HttpResponseBadRequest(
             "Оцінка повинна бути від 1 до 10"
         )
-
     UserViewer.set_work_rating(request.user, work, rating)
-
     return redirect(work.get_absolute_url())

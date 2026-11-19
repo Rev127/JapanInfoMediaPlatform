@@ -207,7 +207,8 @@ html, body {
     }
 
     .cards {
-        @include flex-custom(row, center, space-between, 20px);
+        //@include flex-custom(row, center, space-evenly, 20px);
+        @include grid-custom(5, space-evenly, 40px);
         flex-wrap: wrap;
 
         .card {

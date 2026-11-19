@@ -45,7 +45,7 @@ INSTALLED_APPS = [
     'infoPlatformMainApp',
     'apps.mediaProducts',
     'apps.user',
-    'apps.recommendations',
+    'apps.recommendationSystem',
     'filebrowser',
     'ckeditor',
     'ckeditor_uploader',
@@ -87,7 +87,7 @@ WSGI_APPLICATION = 'infoPlatform.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
-if LOCAL:
+if LOCAL or os.environ.get('CI') == 'true':
     DATABASES = {
         'default': {
             'CONN_MAX_AGE': None,

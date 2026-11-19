@@ -8,6 +8,15 @@
   padding: $padding;
 }
 
+@mixin grid-custom($items_count: 5, $justify_content: center, $gap: 40px) {
+    display: grid;
+    grid-template-columns: repeat($items_count, auto);
+    gap: $gap;
+    justify-content: $justify_content;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 @mixin rounded($radius: 20px) {
   border-radius: $radius;
 }
